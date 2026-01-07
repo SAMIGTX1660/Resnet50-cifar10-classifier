@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CIFAR-10 Image Classifier</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+        }
+
+        
+        .card {
+            width: 420px;
+            padding: 30px;
+            border-radius: 16px;
+            background: rgba(6, 193, 226, 0.12);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            font-weight: 600;
+            background: linear-gradient(90deg, #00ffd5, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        input[type="file"] {
+            margin: 15px 0;
+            color: #ffffff;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            font-size: 16px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            background: linear-gradient(135deg, #00ffd5, #00bfff);
+            color: #000;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(10, 12, 128, 0.5);
+        }
+
+        img {
+            margin-top: 18px;
+            max-width: 100%;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .prediction {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: 500;
+            color: #00ffd5;
+        }
+
+        .subtitle {
+            font-size: 13px;
+            color: #cccccc;
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            color: red;
+            font-size: 14px;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>CIFAR-10 Image Classifier</h2>
+        <div class="subtitle">
+            Fine-tuned ResNet50 • Deep Learning
+        </div>
+
+         <div class="warning">
+            <b>Image must be Airplane, Automobile, Bird, Cat, Deer, Dog, Frog, Horse, Ship, Truck</b>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="image" required>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if image_path %}
+            <img src="{{ image_path }}" alt="Uploaded Image">
+        {% endif %}
+
+        {% if prediction %}
+            <div class="prediction">
+                Prediction: {{ prediction }}
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

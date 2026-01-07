@@ -1,0 +1,19 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environments (DO NOT COMMIT)
+env/
+venv/
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ML models
+*.keras
+*.h5
